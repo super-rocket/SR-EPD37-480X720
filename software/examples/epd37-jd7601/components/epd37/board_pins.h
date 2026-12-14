@@ -1,0 +1,18 @@
+#pragma once
+#include "driver/gpio.h"
+
+/* PCB20261113. PWR_N switches the panel rail, active low. CS_S stays high. */
+#define FRAME_PIN_EPD_BUSY   GPIO_NUM_4
+#define FRAME_PIN_EPD_CS     GPIO_NUM_5
+#define FRAME_PIN_EPD_SCLK   GPIO_NUM_6
+#define FRAME_PIN_EPD_MOSI   GPIO_NUM_7
+#define FRAME_PIN_EPD_RST    GPIO_NUM_15
+#define FRAME_PIN_EPD_DC     GPIO_NUM_16
+#define FRAME_PIN_EPD_CS_S   GPIO_NUM_17
+#define FRAME_PIN_EPD_PWR_N  GPIO_NUM_18
+#define EPD37_PIN_BUSY FRAME_PIN_EPD_BUSY
+#define EPD37_PIN_CS   FRAME_PIN_EPD_CS
+#define EPD37_PIN_DC   FRAME_PIN_EPD_DC
+#define EPD37_PIN_RST  FRAME_PIN_EPD_RST
+#define EPD37_PIN_MOSI FRAME_PIN_EPD_MOSI
+#define EPD37_PIN_SCLK FRAME_PIN_EPD_SCLK

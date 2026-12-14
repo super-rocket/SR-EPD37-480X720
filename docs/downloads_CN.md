@@ -13,6 +13,7 @@
 | 资料 | 格式 |
 | --- | --- |
 | [examples/esp32s3\-jd7601\-spi\-bringup](../software/examples/esp32s3-jd7601-spi-bringup/) | 工程目录 · 7 个文件 |
+| [epd37-jd7601](../software/examples/epd37-jd7601/) · [接线、编译与预览说明](../software/examples/epd37-jd7601/README.md) | ESP32-S3 工程与电脑端工具 |
 | [README\.md](../software/examples/README.md) | MD |
 
 ## 产品文档

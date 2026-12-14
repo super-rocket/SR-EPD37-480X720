@@ -2,12 +2,26 @@
 
 [English](guide.md) · **简体中文** · [产品主页](../README_CN.md) · [资料下载](downloads_CN.md)
 
-## 快速开始
+## 选择 ESP32-S3 示例
 
-1. 将 BS0 置低可选用 4 线 SPI，置高可选用 3 线 9 位 SPI。CSB 和 RST\_N 均为低电平有效；DC 高电平选数据，低电平选命令。 [\[15\]](SR_T037A02_SR_EN.pdf)
-2. 若使用该例程，请按实际硬件核对或修改 pin\_map\.h。例程默认的主控 GPIO 为 SDA 15、CLK 16、CS 12、DC 13、RST 14、BUSY 11。 [\[10\]](../software/examples/README.md) [\[7\]](../software/examples/esp32s3-jd7601-spi-bringup/main/pin_map.h)
-3. 确认兼容性和接线后运行例程。程序初始化屏幕，先整屏填绿，再显示六色色条，最后让屏幕进入深度睡眠。 [\[6\]](../software/examples/esp32s3-jd7601-spi-bringup/main/main.c) [\[9\]](../software/examples/esp32s3-jd7601-spi-bringup/main/screen_driver/screen_driver.h)
-4. 使用中建议每 24 小时刷新一次屏幕。 [\[16\]](SR_T037A02CN.pdf)
+先确认屏幕和转接板的型号。[模组规格表](../README_CN.md) 标注的驱动 IC 为 IST7601，两个例程均按 JD7601 编写。请向屏幕供应商核对控制器和初始化命令，分辨率相同不能证明兼容。
+
+| 目标 | 运行效果 | 引脚配置 |
+| --- | --- | --- |
+| [基础点屏](../software/examples/esp32s3-jd7601-spi-bringup/) | 先填绿，再显示六色色条，最后让屏幕休眠 | [pin_map.h](../software/examples/esp32s3-jd7601-spi-bringup/main/pin_map.h) |
+| [六色渲染与电脑预览](../software/examples/epd37-jd7601/README.md) | 默认在 ESP32-S3 上生成测试图，全刷一次后关闭屏幕电源。电脑端可对比 15 种风格 | [board_pins.h](../software/examples/epd37-jd7601/components/epd37/board_pins.h) |
+
+### 默认 GPIO 对照
+
+| 示例 | DIN / MOSI | CLK | CS | D/C | RST | BUSY | CS-S | PWR_N |
+| --- | ---: | ---: | ---: | ---: | ---: | ---: | --- | --- |
+| 基础点屏 | 15 | 16 | 12 | 13 | 14 | 11 | 未配置 | 未配置 |
+| 六色渲染（PCB20261113） | 7 | 6 | 5 | 16 | 15 | 4 | 17，工作时拉高 | 18，低有效 |
+
+1. 表中数字为 ESP32-S3 的 GPIO 编号。换例程前先对照实际接线修改对应头文件。六色渲染示例还会配置 GPIO17 和 GPIO18，请确认没有其他外设占用。GPIO18 只控制外部电源开关，屏幕需由配套电源电路供电。
+2. 两个示例均使用独立 D/C 信号，按 4 线 SPI 接线，将 BS0 置低。CSB 和 RST_N 低电平有效，D/C 高电平选数据，低电平选命令。BS0 置高选择 3 线 9 位 SPI，需另行适配程序。[英文规格书](SR_T037A02_SR_EN.pdf)
+3. 在所选工程目录编译并运行。若只想查看算法效果，可直接运行[电脑端测试](../software/examples/epd37-jd7601/README.md#host)，无需连接屏幕。
+4. 使用中建议每 24 小时刷新一次屏幕。[中文规格书](SR_T037A02CN.pdf)
 
 ## 使用注意事项
 

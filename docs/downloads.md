@@ -13,6 +13,7 @@
 | Resource | Format |
 | --- | --- |
 | [examples/esp32s3\-jd7601\-spi\-bringup](../software/examples/esp32s3-jd7601-spi-bringup/) | Project folder · 7 files |
+| [epd37-jd7601](../software/examples/epd37-jd7601/) · [Wiring, build and preview](../software/examples/epd37-jd7601/README_EN.md) | ESP32-S3 project and host tools |
 | [README\.md](../software/examples/README.md) | MD |
 
 ## Documentation

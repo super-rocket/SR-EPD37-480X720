@@ -6,6 +6,8 @@
 
 [![User guide](images/guide-en.svg)](docs/guide.md) [![Downloads](images/downloads-en.svg)](docs/downloads.md)
 
+**ESP32-S3 examples** · [Panel bring-up](software/examples/esp32s3-jd7601-spi-bringup/) · [Six-color rendering and PC preview](software/examples/epd37-jd7601/README_EN.md) · [Compare pin assignments](docs/guide.md)
+
 ![SR\-EPD3\.7\-480X720 product image](images/photo_1.jpg)
 
 ## Features

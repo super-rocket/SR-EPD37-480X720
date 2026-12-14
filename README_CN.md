@@ -6,6 +6,8 @@
 
 [![使用说明](images/guide-cn.svg)](docs/guide_CN.md) [![资料下载](images/downloads-cn.svg)](docs/downloads_CN.md)
 
+**ESP32-S3 示例** · [基础点屏](software/examples/esp32s3-jd7601-spi-bringup/) · [六色图像处理与电脑预览](software/examples/epd37-jd7601/README.md) · [两套接线对照](docs/guide_CN.md)
+
 ![SR\-EPD3\.7\-480X720 产品图](images/photo_1.jpg)
 
 ## 产品特性

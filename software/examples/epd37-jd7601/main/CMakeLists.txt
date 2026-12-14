@@ -1,0 +1,10 @@
+idf_component_register(SRCS "main.c" INCLUDE_DIRS "." REQUIRES epd37 image_style)
+# Optional. Place a ready-to-send 4bpp wire frame here, then run idf.py reconfigure.
+if(EXISTS "${CMAKE_CURRENT_LIST_DIR}/panel.bin")
+    file(SIZE "${CMAKE_CURRENT_LIST_DIR}/panel.bin" size)
+    if(NOT size EQUAL 172800)
+        message(FATAL_ERROR "main/panel.bin must be exactly 172800 bytes (JD7601 wire order)")
+    endif()
+    target_add_binary_data(${COMPONENT_LIB} "panel.bin" BINARY)
+    target_compile_definitions(${COMPONENT_LIB} PRIVATE USE_PANEL_BIN=1)
+endif()
